@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Playlist</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Mali', cursive;
+            background: linear-gradient(180deg, #ffdde1 0%, #ee9ca7 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            text-decoration: none;
+            color: white;
+            background: rgba(0,0,0,0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        /* ส่วนของแผ่นเสียง */
+        .vinyl-container {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            margin-bottom: 30px;
+        }
+
+        .vinyl {
+            width: 100%;
+            height: 100%;
+            background: #333; /* แผ่นดำ */
+            border-radius: 50%;
+            background-image: repeating-radial-gradient(circle, #333, #333 5px, #444 6px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: rotateVinyl 5s linear infinite; /* สั่งให้หมุน */
+        }
+
+        /* รูปปกเพลงตรงกลางแผ่นเสียง */
+        .vinyl-cover {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 5px solid #222;
+            object-fit: cover;
+        }
+
+        @keyframes rotateVinyl {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* ส่วนของตัวเล่น YouTube (แบบซ่อนหรือโชว์ก็ได้) */
+        .player-box {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            width: 85%;
+            max-width: 350px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .player-box h2 {
+            color: #d6334d;
+            margin: 0 0 10px 0;
+            font-size: 18px;
+        }
+
+        /* ใส่ iframe จาก YouTube */
+        .video-container {
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        iframe {
+            width: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="menu.html" class="back-btn">← ย้อนกลับ</a>
+
+    <div class="vinyl-container">
+        <div class="vinyl">
+            <img class="vinyl-cover" src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=200" alt="Cover">
+        </div>
+    </div>
+
+    <div class="player-box">
+        <h2>🎵 เพลงโปรดของเรา</h2>
+        <div class="video-container">
+            <iframe height="80" src="<iframe width="560" height="315" src="https://www.youtube.com/embed/P5sHZRicEXg?si=lHdG-WEFzHV2DgJ3" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>" 
+                title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                allowfullscreen></iframe>
+        </div>
+        <p style="color: #888; font-size: 12px; margin-top: 10px;">กดเล่นเพลงเพื่อเพิ่มมู้ดนะ ❤️</p>
+    </div>
+
+</body>
+</html>

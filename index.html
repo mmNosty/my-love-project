@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Valentine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 1. ส่วนตกแต่ง (CSS) - แต่งหน้าตาให้สวย */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Mali', cursive; /* ใช้ฟอนต์น่ารัก */
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%); /* พื้นหลังสีขาวนวล */
+            background-color: #ffdde1; /* สำรองเผื่อไล่สีไม่ติด */
+            background-image: linear-gradient(0deg, #ffdde1 0%, #ee9ca7 100%); /* สีชมพูพาสเทล */
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 300px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        /* ไอคอนหัวใจดุ๊กดิ๊ก */
+        .heart-icon {
+            font-size: 60px;
+            color: #ff4b4b;
+            animation: beat 1s infinite alternate;
+        }
+
+        h1 {
+            color: #d6334d;
+            margin: 10px 0 5px;
+            font-size: 24px;
+        }
+
+        p {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        /* ช่องกรอกรหัส */
+        input[type="password"] {
+            width: 80%;
+            padding: 15px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 18px;
+            text-align: center;
+            margin-bottom: 15px;
+            outline: none;
+            transition: 0.3s;
+            font-family: 'Mali', cursive;
+            letter-spacing: 5px;
+        }
+
+        input[type="password"]:focus {
+            border-color: #ff9a9e;
+        }
+
+        /* ปุ่มกด */
+        button {
+            background: #ff4b4b;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-family: 'Mali', cursive;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        button:hover {
+            background: #d6334d;
+            transform: scale(1.05);
+        }
+
+        /* อนิเมชั่นหัวใจเต้น */
+        @keyframes beat {
+            to { transform: scale(1.1); }
+        }
+
+        /* อนิเมชั่นเปิดตัวการ์ด */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* อนิเมชั่นสั่นเมื่อรหัสผิด */
+        .shake {
+            animation: shake 0.5s;
+        }
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            50% { transform: translateX(10px); }
+            75% { transform: translateX(-10px); }
+            100% { transform: translateX(0); }
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #bbb;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="loginCard">
+        <div class="heart-icon">❤️</div>
+        <h1>My Valentine</h1>
+        <p>กรอกรหัสผ่านเพื่อดูความลับ</p>
+        
+        <input type="password" id="passcodeInput" placeholder="รหัสผ่าน" inputmode="numeric">
+        
+        <button onclick="checkPassword()">ดูเรื่องราวของเรา</button>
+        
+        <div class="hint">คำใบ้: วันครบรอบของเรา (4 ตัวเลข)</div>
+    </div>
+
+    <script>
+        function checkPassword() {
+            const password = document.getElementById('passcodeInput').value;
+            const card = document.getElementById('loginCard');
+
+            // --- ตั้งค่ารหัสผ่านตรงนี้ ---
+            const correctPassword = "1402"; // เปลี่ยนเลขตรงนี้เป็นอะไรก็ได้
+            // -------------------------
+
+            if (password === correctPassword) {
+                // ถ้ารหัสถูก ให้ทำอะไร?
+                //alert("ยินดีด้วย! รหัสถูกต้อง ❤️");
+				window.location.href = "menu.html";
+                
+                // ในอนาคตเราจะเปลี่ยนบรรทัด alert ด้านบน เป็นคำสั่งเปลี่ยนหน้า เช่น:
+                // window.location.href = "page2_memories.html"; 
+            } else {
+                // ถ้ารหัสผิด
+                card.classList.add('shake'); // สั่งให้การ์ดสั่น
+                setTimeout(() => {
+                    card.classList.remove('shake'); // หยุดสั่น
+                }, 500);
+                document.getElementById('passcodeInput').value = ""; // ล้างช่องรหัส
+            }
+        }
+    </script>
+</body>
+</html>

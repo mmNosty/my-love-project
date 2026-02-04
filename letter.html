@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Letter</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Mali', cursive;
+            background-color: #ffdde1;
+            background-image: linear-gradient(180deg, #ffdde1 0%, #ee9ca7 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ปุ่มย้อนกลับ */
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            text-decoration: none;
+            color: white;
+            background: rgba(0,0,0,0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        /* ซองจดหมาย */
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            transition: 0.5s;
+        }
+
+        .envelope {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background: #fdfbfb;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ฝาซองจดหมาย */
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            z-index: 2;
+            border-top: 130px solid #fdfbfb;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            transform-origin: top;
+            transition: all 0.5s ease-in-out;
+        }
+
+        /* เมื่อเอาเมาส์ชี้ หรือคลิก ให้ฝาจดหมายเปิด */
+        .envelope-wrapper.open .envelope::before {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        /* กระดาษจดหมายที่ซ่อนอยู่ */
+        .letter {
+            position: absolute;
+            bottom: 0;
+            width: 90%;
+            height: 80%;
+            background: white;
+            border-radius: 5px;
+            padding: 20px;
+            box-sizing: border-box;
+            transition: all 0.5s ease-in-out;
+            z-index: 1;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            overflow-y: auto; /* เผื่อข้อความยาวให้เลื่อนอ่านได้ */
+        }
+
+        .envelope-wrapper.open .letter {
+            bottom: 100px; /* กระดาษโผล่ขึ้นมา */
+            height: 350px; /* ขยายความสูง */
+            z-index: 3;
+        }
+
+        /* เนื้อหาในจดหมาย */
+        .letter-content {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #444;
+            text-align: left;
+        }
+
+        .letter-content h2 {
+            text-align: center;
+            color: #d6334d;
+            font-size: 20px;
+            margin-top: 0;
+        }
+
+        .heart-seal {
+            position: absolute;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 4;
+            font-size: 40px;
+            transition: 0.5s;
+        }
+
+        .envelope-wrapper.open .heart-seal {
+            opacity: 0; /* ซ่อนหัวใจเมื่อเปิดซอง */
+        }
+
+        .click-me {
+            margin-top: 30px;
+            color: white;
+            font-size: 14px;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="menu.html" class="back-btn">← ย้อนกลับ</a>
+
+    <div class="envelope-wrapper" id="envelope" onclick="this.classList.toggle('open')">
+        <div class="heart-seal">❤️</div>
+        <div class="envelope">
+            <div class="letter">
+                <div class="letter-content">
+                    <h2>ถึง คนพิเศษของเค้า ❤️</h2>
+                    <p>ขอบคุณที่เข้ามาเป็นเรื่องราวดีๆ ในชีวิตนะ</p>
+                    <p>อยากบอกว่ามีความสุขมากที่มีเธออยู่ข้างๆ ไม่ว่าวันนั้นจะเจออะไรมา แค่เห็นหน้าเธอก็หายเหนื่อยแล้ว...</p>
+                    <p>สัญญานะว่าจะอยู่เป็นรอยยิ้มให้กันแบบนี้ไปนานๆ รักเธอที่สุดในโลกเลย!</p>
+                    <p style="text-align: right;">- จากคนทางนี้ 😊</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="click-me">กดที่ซองจดหมายเพื่อเปิดอ่านนะ</div>
+
+</body>
+</html>

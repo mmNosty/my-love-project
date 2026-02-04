@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Menu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Mali', cursive;
+            /* พื้นหลังสีชมพูพาสเทล ไล่เฉดสี */
+            background: linear-gradient(180deg, #ffdde1 0%, #ee9ca7 100%);
+            min-height: 100vh; /* ให้ความสูงเต็มจอเสมอ */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header {
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            color: #d6334d;
+            animation: slideDown 1s ease;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(255,255,255,0.5);
+        }
+
+        .header p {
+            font-size: 16px;
+            color: #fff;
+            margin-top: 5px;
+        }
+
+        /* ตารางเมนู (Grid Layout) */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* แบ่งเป็น 2 คอลัมน์ */
+            gap: 20px; /* ระยะห่างระหว่างปุ่ม */
+            padding: 20px;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        /* กล่องเมนูแต่ละอัน */
+        .menu-item {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 20px 10px;
+            text-align: center;
+            text-decoration: none; /* เอาเส้นใต้ลิ้งค์ออก */
+            color: #555;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            opacity: 0; /* ซ่อนก่อนเริ่มอนิเมชั่น */
+        }
+
+        /* ตั้งเวลาให้แต่ละปุ่มเด้งมาไม่พร้อมกัน */
+        .menu-item:nth-child(1) { animation-delay: 0.1s; }
+        .menu-item:nth-child(2) { animation-delay: 0.2s; }
+        .menu-item:nth-child(3) { animation-delay: 0.3s; }
+        .menu-item:nth-child(4) { animation-delay: 0.4s; }
+
+        .menu-item:hover {
+            transform: translateY(-5px); /* ลอยขึ้นเมื่อเอาเมาส์ชี้ */
+            box-shadow: 0 10px 20px rgba(255, 75, 75, 0.2);
+            background: #fff;
+        }
+
+        .icon {
+            font-size: 40px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .label {
+            font-weight: bold;
+            font-size: 16px;
+            color: #d6334d;
+        }
+
+        /* Footer ด้านล่างสุด */
+        .footer {
+            margin-top: auto; /* ดันไปล่างสุด */
+            margin-bottom: 20px;
+            font-size: 12px;
+            color: white;
+        }
+
+        /* Keyframes Animation */
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Welcome Babe ❤️</h1>
+        <p>เลือกเมนูได้เลยค่ะ</p>
+    </div>
+
+    <div class="menu-grid">
+		<a href="letter.html" class="menu-item">
+            <span class="icon">💌</span>
+            <span class="label">จดหมาย</span>
+        </a>
+
+        <a href="gallery.html" class="menu-item">
+            <span class="icon">📸</span>
+            <span class="label">รูปของเรา</span>
+        </a>
+
+        <a href="music.html" class="menu-item">
+            <span class="icon">🎵</span>
+            <span class="label">เพลงโปรด</span>
+        </a>
+
+        <a href="#" onclick="alert('เดี๋ยวมาทำหน้านี้ต่อนะ!')" class="menu-item">
+            <span class="icon">🎁</span>
+            <span class="label">เซอร์ไพรส์</span>
+        </a>
+    </div>
+
+    <div class="footer">
+        Created with Love by You
+    </div>
+
+</body>
+</html>
